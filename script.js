@@ -8,11 +8,11 @@ const loadingMessage = document.getElementById('loading-message');
 const MODEL_PATH = './best_web_model/model.json';
 const INPUT_WIDTH = 640;
 const INPUT_HEIGHT = 640;
-const CLASSES = ['Celular', 'PC Mouse']; // Asegúrate que el orden es correcto
+const CLASSES = ['Celular', 'Llave', 'PC Mouse']; // Asegúrate que el orden es correcto
 
 let model = null;
 
-// 1. Función para cargar el modelo (sin cambios)
+// 1. Función para cargar el modelo 
 async function loadModel() {
     try {
         const loadedModel = await tf.loadGraphModel(MODEL_PATH);
@@ -28,7 +28,7 @@ async function loadModel() {
     }
 }
 
-// 2. Función para iniciar la cámara (sin cambios)
+// 2. Función para iniciar la cámara
 async function startWebcam() {
     try {
         const stream = await navigator.mediaDevices.getUserMedia({
@@ -52,7 +52,7 @@ async function startWebcam() {
     }
 }
 
-// 3. Función principal de detección (sin cambios)
+// 3. Función principal de detección
 async function detectFrame() {
     if (!model) {
         requestAnimationFrame(detectFrame);
@@ -88,7 +88,7 @@ async function detectFrame() {
 async function processOutput(output) {
     // output tiene forma [8400, 6] (4 box + 2 clases)
 
-    const CONF_THRESHOLD = 0.4; // Umbral de confianza
+    const CONF_THRESHOLD = 0.5; // Umbral de confianza
     const IOU_THRESHOLD = 0.45; // Umbral NMS
 
     const boxes_tensor = output.slice([0, 0], [-1, 4]); // [8400, 4]

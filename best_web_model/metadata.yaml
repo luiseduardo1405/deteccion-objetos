@@ -1,7 +1,7 @@
-description: Ultralytics best model trained on /content/YOLO-DETECTION-12/data.yaml
+description: Ultralytics best model trained on /content/YOLO-DETECTION-15/data.yaml
 author: Ultralytics
-date: '2025-11-04T15:19:39.017554'
-version: 8.3.225
+date: '2025-11-19T03:09:06.474676'
+version: 8.3.229
 license: AGPL-3.0 License (https://ultralytics.com/license)
 docs: https://docs.ultralytics.com
 stride: 32
@@ -12,10 +12,11 @@ imgsz:
 - 640
 names:
   0: Celular
-  1: PC Mouse
+  1: Llave
+  2: PC Mouse
 args:
   batch: 1
   half: false
-  int8: false
+  int8: true
   nms: false
 channels: 3
